@@ -14,7 +14,8 @@
       background: radial-gradient(circle at top, #243c69, #090d18 65%);
     }
     main { max-width: 620px; margin: auto; padding: 30px 16px; }
-    header { text-align: center; margin-bottom: 26px; }
+    header, footer { text-align: center; }
+    header { margin-bottom: 26px; }
     h1 { font-size: clamp(30px, 7vw, 48px); margin: 12px 0; }
     .badge, .value { color: #60e6ff; font-weight: bold; }
     .badge { letter-spacing: 2px; }
@@ -52,7 +53,7 @@
       padding: 12px 0;
       border-bottom: 1px solid #35405a;
     }
-    footer { text-align: center; font-size: 13px; }
+    footer { font-size: 13px; }
   </style>
 </head>
 <body>
@@ -60,12 +61,17 @@
     <header>
       <div class="badge">FF SENSITIVITY</div>
       <h1>Verified FF Sensitivity</h1>
-      <p>Choose your phone and aim style to get a starting preset.</p>
+      <p>Find a starting preset for your phone and play style.</p>
     </header>
 
     <form class="card" id="generator">
       <label for="phone">Phone model</label>
-      <input id="phone" placeholder="e.g. Infinix Smart 8" required>
+      <input id="phone" list="phones"
+        placeholder="Choose or type your phone" required>
+      <datalist id="phones">
+        <option value="Infinix Smart 8">
+        <option value="vivo Y21d">
+      </datalist>
 
       <label for="scale">Sensitivity scale</label>
       <select id="scale">
@@ -85,9 +91,10 @@
     <section class="card" id="result" hidden aria-live="polite">
       <h2 id="model"></h2>
       <h3 id="modeName"></h3>
-      <small>Estimated preset · Not device-tested</small>
+      <small id="presetLabel"></small>
       <div id="settings"></div>
-      <p>Test this preset in the training area and adjust as needed.</p>
+      <p>Test these settings in the training area. Adjust one setting
+        at a time until the aim feels comfortable.</p>
       <button id="copy" type="button">Copy settings</button>
       <p id="status" role="status"></p>
     </section>
@@ -104,36 +111,54 @@
       "4× Scope", "Sniper Scope", "Free Look"
     ];
 
-    // Starting values on the 0–100 scale.
-    const presets = {
+    // Untested starting estimates on the 0–100 scale.
+    // Replace these values as you test each phone.
+    const profiles = {
+      "infinix smart 8": {
+        headshot: [95, 90, 80, 70, 45, 85],
+        mixed:    [85, 80, 70, 60, 40, 75]
+      },
+      "vivo y21d": {
+        headshot: [92, 88, 78, 68, 43, 82],
+        mixed:    [82, 78, 68, 58, 38, 72]
+      }
+    };
+
+    const fallback = {
       headshot: [95, 90, 80, 70, 45, 85],
       mixed:    [85, 80, 70, 60, 40, 75]
     };
 
-    const form = document.getElementById("generator");
-    const result = document.getElementById("result");
-    const settings = document.getElementById("settings");
+    const byId = id => document.getElementById(id);
+    const normalize = text => text.trim().toLowerCase().replace(/\s+/g, " ");
     let presetText = "";
 
-    form.addEventListener("submit", function(event) {
+    byId("generator").addEventListener("submit", function(event) {
       event.preventDefault();
-
-      const phone = document.getElementById("phone").value.trim();
+      const phone = byId("phone").value.trim();
       if (!phone) return;
 
-      const scale = Number(document.getElementById("scale").value);
-      const modeSelect = document.getElementById("mode");
-      const mode = modeSelect.value;
-      const modeName = modeSelect.options[modeSelect.selectedIndex].text;
+      const scale = Number(byId("scale").value);
+      const mode = byId("mode").value;
+      const modeName = byId("mode").selectedOptions[0].text;
+      const key = normalize(phone);
+      const hasProfile = Object.prototype.hasOwnProperty.call(profiles, key);
+      const profile = hasProfile ? profiles[key] : fallback;
+      const label = hasProfile
+        ? "Phone-specific estimate · Not device-tested"
+        : "General estimate · No profile for this phone";
 
-      document.getElementById("model").textContent = phone;
-      document.getElementById("modeName").textContent = modeName;
-      settings.replaceChildren();
+      byId("model").textContent = phone;
+      byId("modeName").textContent = modeName;
+      byId("presetLabel").textContent = label;
+      byId("settings").replaceChildren();
+      byId("status").textContent = "";
+
       presetText = phone + "\n" + modeName +
-        "\nScale: 0–" + scale + "\nEstimated preset\n";
+        "\nScale: 0–" + scale + "\n" + label + "\n";
 
       categories.forEach(function(category, index) {
-        const value = Math.round(presets[mode][index] * scale / 100);
+        const value = Math.round(profile[mode][index] * scale / 100);
         const row = document.createElement("div");
         row.className = "row";
 
@@ -145,22 +170,21 @@
         number.textContent = value;
 
         row.append(name, number);
-        settings.append(row);
+        byId("settings").append(row);
         presetText += category + ": " + value + "\n";
       });
 
-      document.getElementById("status").textContent = "";
-      result.hidden = false;
-      result.scrollIntoView({ behavior: "smooth" });
+      byId("result").hidden = false;
+      byId("result").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("copy").addEventListener("click", async function() {
-      const status = document.getElementById("status");
+    byId("copy").addEventListener("click", async function() {
       try {
         await navigator.clipboard.writeText(presetText);
-        status.textContent = "Settings copied!";
+        byId("status").textContent = "Settings copied!";
       } catch {
-        status.textContent = "Copy unavailable. Select the settings above to copy them.";
+        byId("status").textContent =
+          "Copy unavailable. Select the settings above to copy them.";
       }
     });
   </script>
