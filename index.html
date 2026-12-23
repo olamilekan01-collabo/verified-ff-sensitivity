@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verified FF Sensitivity</title>
-  <meta name="description" content="Generate Free Fire sensitivity settings for headshots or headshots with body spam.">
+  <meta name="description" content="Generate suggested Free Fire sensitivity settings for headshots only or headshots with body spam.">
 
   <style>
     * {
@@ -114,10 +114,20 @@
       color: #cbd5e1;
     }
 
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
+    }
+
     footer a {
       color: #38bdf8;
       text-decoration: none;
-      margin: 0 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     [hidden] {
@@ -127,19 +137,16 @@
 </head>
 
 <body>
-
   <header>
     <h1>Verified FF Sensitivity</h1>
     <p>Free Fire Sensitivity Generator</p>
   </header>
 
   <main>
-
     <section class="card">
       <h2>Generate Sensitivity</h2>
 
       <form id="sensitivityForm">
-
         <label for="phone">Phone Model</label>
         <input
           id="phone"
@@ -150,8 +157,8 @@
         >
 
         <datalist id="phoneModels">
-          <option value="Infinix Smart 8">
-          <option value="vivo Y21d">
+          <option value="Infinix Smart 8"></option>
+          <option value="vivo Y21d"></option>
         </datalist>
 
         <label for="mode">Sensitivity Type</label>
@@ -167,15 +174,12 @@
         </select>
 
         <button type="submit">Generate Sensitivity</button>
-
       </form>
     </section>
 
     <section class="card" id="results" hidden>
       <h2>Your Sensitivity</h2>
-
       <p id="profileName"></p>
-
       <div id="resultValues"></div>
 
       <button type="button" id="copyButton">
@@ -205,14 +209,18 @@
         It is not affiliated with Garena.
       </p>
     </section>
-
   </main>
 
   <footer>
     <p>Verified FF Sensitivity</p>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy Policy</a>
+
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+
     <p>© <span id="year"></span> Verified FF Sensitivity</p>
   </footer>
 
@@ -261,7 +269,11 @@
 
       if (!phone) return;
 
-      const profile = profiles[phone.toLowerCase()] || generalProfile;
+      const key = phone.toLowerCase();
+      const profile = Object.prototype.hasOwnProperty.call(profiles, key)
+        ? profiles[key]
+        : generalProfile;
+
       const modeName = mode === "headshot"
         ? "Headshot Only"
         : "Headshot + Body Spam";
@@ -322,6 +334,5 @@
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
-
 </body>
 </html>
