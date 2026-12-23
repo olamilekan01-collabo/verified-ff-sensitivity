@@ -4,350 +4,281 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verified FF Sensitivity</title>
-  <meta name="description" content="Generate suggested Free Fire sensitivity settings for any phone, with separate headshot-only and headshot plus body spam modes.">
-
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
+      background: #081322;
+      color: #eef6ff;
       font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: #ffffff;
       line-height: 1.5;
     }
-
-    header {
-      text-align: center;
-      padding: 28px 15px;
-      background: linear-gradient(135deg, #172554, #0f172a);
-      border-bottom: 2px solid #38bdf8;
+    header, main, footer {
+      max-width: 760px;
+      margin: auto;
+      padding: 20px;
     }
-
-    h1, h2 { color: #38bdf8; }
-    header h1 { margin: 0 0 8px; font-size: 30px; }
-    header p { margin: 0; color: #cbd5e1; }
+    header { text-align: center; }
+    h1 { color: #42d9ff; margin-bottom: 4px; }
     h2 { margin-top: 0; }
-
-    main {
-      max-width: 650px;
-      margin: 25px auto;
-      padding: 0 15px;
-    }
-
     .card {
-      background: #151e32;
-      border: 1px solid #334155;
+      background: #12243a;
+      border: 1px solid #25425d;
       border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-
     label {
       display: block;
-      margin: 18px 0 8px;
+      margin: 14px 0 6px;
       font-weight: bold;
     }
-
     input, select, button {
       width: 100%;
-      padding: 13px;
-      border-radius: 9px;
+      padding: 12px;
+      border-radius: 8px;
       font-size: 16px;
     }
-
     input, select {
-      background: #0b1020;
-      color: #ffffff;
-      border: 1px solid #475569;
+      background: #081827;
+      color: white;
+      border: 1px solid #42617c;
     }
-
     button {
-      border: none;
-      background: #38bdf8;
-      color: #082032;
+      margin-top: 12px;
+      background: #42d9ff;
+      color: #062033;
+      border: 0;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 20px;
     }
-
-    button:hover { background: #7dd3fc; }
-
-    .note {
-      color: #cbd5e1;
-      font-size: 14px;
+    button.secondary {
+      background: #203c57;
+      color: white;
     }
-
-    .result-row {
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #ffda69;
+      outline-offset: 2px;
+    }
+    .muted { color: #b6c9dd; font-size: 14px; }
+    .setting {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #334155;
+      padding: 10px 0;
+      border-bottom: 1px solid #29435b;
     }
-
-    .value {
-      color: #38bdf8;
-      font-size: 20px;
-      font-weight: bold;
+    .value { color: #42d9ff; font-weight: bold; }
+    .track {
+      height: 6px;
+      background: #081827;
+      border-radius: 8px;
+      margin: 4px 0 10px;
+      overflow: hidden;
     }
-
-    footer {
-      text-align: center;
-      padding: 22px 12px;
-      background: #0f172a;
-      color: #cbd5e1;
-    }
-
-    footer nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 18px;
-    }
-
-    footer a { color: #38bdf8; }
-
-    [hidden] { display: none !important; }
+    .fill { height: 100%; background: #42d9ff; }
+    .hidden { display: none; }
+    footer { text-align: center; }
+    footer a { color: #42d9ff; margin: 0 8px; }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>Verified FF Sensitivity</h1>
-    <p>Free Fire Sensitivity Generator</p>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2>Generate Sensitivity</h2>
+<header>
+  <h1>Verified FF Sensitivity</h1>
+  <p>Headshot and body-spam sensitivity generator</p>
+</header>
 
-      <form id="sensitivityForm">
-        <label for="phone">Phone Model</label>
-        <input
-          id="phone"
-          type="text"
-          placeholder="Example: Samsung Galaxy A15"
-          maxlength="100"
-          required
-        >
+<main>
+  <section class="card">
+    <h2>1. Choose your settings</h2>
 
-        <label for="mode">Sensitivity Type</label>
-        <select id="mode">
-          <option value="headshot">Headshot Only</option>
-          <option value="body">Headshot + Body Spam</option>
-        </select>
+    <label for="phone">Phone model</label>
+    <input id="phone" placeholder="Enter your phone model">
 
-        <label for="scale">In-Game Sensitivity Scale</label>
-        <select id="scale">
-          <option value="200">0–200</option>
-          <option value="100">0–100</option>
-        </select>
+    <label for="mode">Sensitivity mode</label>
+    <select id="mode">
+      <option value="head">Headshot Only</option>
+      <option value="spam">Headshot + Body Spam</option>
+    </select>
 
-        <label for="refresh">Screen Refresh Rate</label>
-        <select id="refresh">
-          <option value="unknown">Not sure</option>
-          <option value="60">60 Hz</option>
-          <option value="90">90 Hz</option>
-          <option value="120">120 Hz or higher</option>
-        </select>
+    <label for="scale">Maximum sensitivity in your game</label>
+    <select id="scale">
+      <option value="200">200</option>
+      <option value="100">100</option>
+    </select>
 
-        <label for="touch">How Fast Does Your Aim Move?</label>
-        <select id="touch">
-          <option value="unknown">Not sure</option>
-          <option value="slow">Too slow</option>
-          <option value="balanced">About right</option>
-          <option value="fast">Too fast</option>
-        </select>
+    <label for="fps">Frame rate</label>
+    <select id="fps">
+      <option value="low">Low / unstable</option>
+      <option value="mid" selected>Medium / stable</option>
+      <option value="high">High / stable</option>
+    </select>
 
-        <p class="note">
-          Think about how your aim moves with your current settings.
-          You can leave either option at “Not sure.”
-        </p>
+    <label for="speed">Preferred aim speed</label>
+    <select id="speed">
+      <option value="slow">Slow</option>
+      <option value="normal" selected>Normal</option>
+      <option value="fast">Fast</option>
+    </select>
 
-        <button type="submit">Generate Sensitivity</button>
-      </form>
-    </section>
+    <button id="generate">Generate sensitivity</button>
+    <p class="muted">
+      These are starting estimates, not verified device-specific settings.
+      Your phone model is included in the result for reference.
+    </p>
+  </section>
 
-    <section class="card" id="results" hidden>
-      <h2>Your Sensitivity</h2>
-      <p id="profileName"></p>
-      <p id="estimateNote" class="note"></p>
-      <div id="resultValues"></div>
+  <section class="card hidden" id="results">
+    <h2>2. Your sensitivity</h2>
+    <p id="profile"></p>
+    <div id="values"></div>
+    <button id="copy">Copy sensitivity</button>
+    <p class="muted" id="copyStatus" aria-live="polite"></p>
+  </section>
 
-      <button type="button" id="copyButton">Copy Sensitivity</button>
-      <p id="copyStatus" class="note" aria-live="polite"></p>
+  <section class="card hidden" id="calibration">
+    <h2>3. Test and adjust</h2>
+    <p>
+      Enter the training area. Apply the settings above, then
+      drag your aim from the chest toward the head.
+    </p>
+    <p>What happened most often?</p>
 
-      <p class="note">
-        These settings are estimates, not tested or guaranteed
-        presets. Try them in the training area before a match.
-      </p>
-    </section>
+    <button class="secondary" data-test="below">
+      Aim stops below the head
+    </button>
+    <button class="secondary" data-test="above">
+      Aim goes past the head
+    </button>
+    <button class="secondary" data-test="shake">
+      Aim feels shaky
+    </button>
+    <button class="secondary" data-test="good">
+      Aim reaches the head comfortably
+    </button>
 
-    <section class="card">
-      <h2>Fine-Tune Your Aim</h2>
-      <p class="note">
-        If your aim keeps moving past the head, lower General
-        or Red Dot a little. If it stops below the head, raise
-        the setting a little. Change one setting at a time.
-      </p>
-      <p class="note">
-        This is an independent fan project and is not affiliated
-        with Garena.
-      </p>
-    </section>
-  </main>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="reset" class="secondary">Reset to starting settings</button>
+  </section>
+</main>
 
-  <footer>
-    <p>Verified FF Sensitivity</p>
-    <nav aria-label="Footer navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-    </nav>
-    <p>© <span id="year"></span> Verified FF Sensitivity</p>
-  </footer>
+<footer>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+</footer>
 
-  <script>
-    const form = document.getElementById("sensitivityForm");
-    const results = document.getElementById("results");
-    const resultValues = document.getElementById("resultValues");
-    const copyStatus = document.getElementById("copyStatus");
+<script>
+  const $ = id => document.getElementById(id);
 
-    const labels = [
-      "General", "Red Dot", "2x Scope",
-      "4x Scope", "Sniper Scope", "Free Look"
-    ];
+  const names = [
+    "General", "Red Dot", "2x Scope",
+    "4x Scope", "Sniper Scope", "Free Look"
+  ];
 
-    // Estimated starting values on the 0–200 scale.
-    // These are not tested device-specific presets.
-    const baseSettings = {
-      headshot: [190, 185, 175, 165, 110, 150],
-      body: [175, 170, 160, 150, 100, 140]
-    };
+  const presets = {
+    head: [95, 92, 85, 75, 48, 80],
+    spam: [88, 85, 78, 68, 45, 75]
+  };
 
-    let copiedText = "";
+  let current = [];
+  let starting = [];
+  let max = 200;
+  let profile = "";
 
-    function clamp(value, max) {
-      return Math.max(0, Math.min(max, Math.round(value)));
-    }
+  function clamp(value) {
+    return Math.max(0, Math.min(max, Math.round(value)));
+  }
 
-    function normalizePhone(value) {
-      return value.trim().replace(/\s+/g, " ");
-    }
+  function render() {
+    $("profile").textContent = profile;
+    $("values").innerHTML = current.map((value, i) => `
+      <div class="setting">
+        <span>${names[i]}</span>
+        <span class="value">${value}</span>
+      </div>
+      <div class="track">
+        <div class="fill" style="width:${value / max * 100}%"></div>
+      </div>
+    `).join("");
+    $("copyStatus").textContent = "";
+  }
 
-    function generateValues(mode, scale, refresh, touch) {
-      const values = baseSettings[mode].slice();
+  $("generate").addEventListener("click", () => {
+    max = Number($("scale").value);
+    const mode = $("mode").value;
+    const speed = { slow: -5, normal: 0, fast: 4 }[$("speed").value];
+    const fps = { low: -4, mid: 0, high: 2 }[$("fps").value];
 
-      // Small heuristic adjustments, not measured device data.
-      const refreshAdjustment = {
-        unknown: 0,
-        "60": 0,
-        "90": -2,
-        "120": -4
-      }[refresh] || 0;
-
-      const touchAdjustment = {
-        unknown: 0,
-        balanced: 0,
-        slow: 8,
-        fast: -8
-      }[touch] || 0;
-
-      return values.map(function(value, index) {
-        // Apply the full adjustment to General and Red Dot,
-        // a smaller adjustment to scopes, and none to Free Look.
-        const weight = index < 2 ? 1 : index < 5 ? 0.5 : 0;
-        const adjusted = value +
-          (refreshAdjustment + touchAdjustment) * weight;
-
-        return clamp(adjusted * scale / 200, scale);
-      });
-    }
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const phone = normalizePhone(
-        document.getElementById("phone").value
-      );
-      const mode = document.getElementById("mode").value;
-      const scale = Number(document.getElementById("scale").value);
-      const refresh = document.getElementById("refresh").value;
-      const touch = document.getElementById("touch").value;
-
-      if (!phone) {
-        document.getElementById("phone").focus();
-        return;
-      }
-
-      const modeName = mode === "headshot"
-        ? "Headshot Only"
-        : "Headshot + Body Spam";
-
-      const values = generateValues(mode, scale, refresh, touch);
-
-      document.getElementById("profileName").textContent =
-        phone + " | " + modeName + " | 0–" + scale;
-
-      document.getElementById("estimateNote").textContent =
-        refresh === "unknown" && touch === "unknown"
-          ? "General estimate: no device specs were entered."
-          : "Estimate adjusted using the options you selected. " +
-            "The site does not look up your phone's specs.";
-
-      resultValues.innerHTML = "";
-      copiedText = "Phone: " + phone + "\n";
-      copiedText += "Type: " + modeName + "\n";
-      copiedText += "Scale: 0–" + scale + "\n\n";
-
-      labels.forEach(function(label, index) {
-        const row = document.createElement("div");
-        row.className = "result-row";
-
-        const name = document.createElement("span");
-        name.textContent = label;
-
-        const value = document.createElement("span");
-        value.className = "value";
-        value.textContent = values[index];
-
-        row.appendChild(name);
-        row.appendChild(value);
-        resultValues.appendChild(row);
-
-        copiedText += label + ": " + values[index] + "\n";
-      });
-
-      copyStatus.textContent = "";
-      results.hidden = false;
-      results.scrollIntoView({ behavior: "smooth" });
+    current = presets[mode].map((value, i) => {
+      const adjustment = i < 4 ? speed + fps : 0;
+      return clamp((value + adjustment) * max / 100);
     });
 
-    document.getElementById("copyButton")
-      .addEventListener("click", async function() {
-        try {
-          await navigator.clipboard.writeText(copiedText);
-          copyStatus.textContent = "Sensitivity copied!";
-        } catch (error) {
-          const box = document.createElement("textarea");
-          box.value = copiedText;
-          box.style.width = "100%";
-          box.style.minHeight = "160px";
-          box.readOnly = true;
-          copyStatus.textContent = "";
-          copyStatus.appendChild(box);
-          box.focus();
-          box.select();
-          copyStatus.appendChild(
-            document.createTextNode(" Select and copy the settings.")
-          );
-        }
-      });
+    starting = [...current];
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+    const phone = $("phone").value.trim() || "Phone not specified";
+    const modeName = mode === "head"
+      ? "Headshot Only"
+      : "Headshot + Body Spam";
+
+    profile = `${phone} | ${modeName} | 0–${max}`;
+
+    $("results").classList.remove("hidden");
+    $("calibration").classList.remove("hidden");
+    $("feedback").textContent = "";
+    render();
+    $("results").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.querySelectorAll("[data-test]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (!current.length) return;
+
+      const step = Math.max(1, Math.round(max * 0.02));
+      const test = button.dataset.test;
+      let message = "";
+
+      if (test === "below") {
+        current[0] = clamp(current[0] + step);
+        current[1] = clamp(current[1] + step);
+        message = "General and Red Dot increased. Apply the new values and test again.";
+      } else if (test === "above") {
+        current[0] = clamp(current[0] - step);
+        current[1] = clamp(current[1] - step);
+        message = "General and Red Dot reduced. Apply the new values and test again.";
+      } else if (test === "shake") {
+        current[0] = clamp(current[0] - step);
+        current[1] = clamp(current[1] - step);
+        message = "General and Red Dot reduced slightly. Test again with the same drag.";
+      } else {
+        message = "Keep these settings. Try a few more shots to check consistency.";
+      }
+
+      render();
+      $("feedback").textContent = message;
+    });
+  });
+
+  $("reset").addEventListener("click", () => {
+    current = [...starting];
+    render();
+    $("feedback").textContent = "Starting settings restored.";
+  });
+
+  $("copy").addEventListener("click", async () => {
+    const content = profile + "\n" +
+      current.map((value, i) => `${names[i]}: ${value}`).join("\n");
+
+    try {
+      await navigator.clipboard.writeText(content);
+      $("copyStatus").textContent = "Sensitivity copied!";
+    } catch {
+      $("copyStatus").textContent =
+        "Copy is unavailable in this browser. You can select the settings above.";
+    }
+  });
+</script>
+
 </body>
 </html>
