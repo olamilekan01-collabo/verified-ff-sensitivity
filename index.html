@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verified FF Sensitivity</title>
-  <meta name="description" content="Generate suggested Free Fire sensitivity settings for headshots only or headshots with body spam.">
+  <meta name="description" content="Generate suggested Free Fire sensitivity settings for any phone, with separate headshot-only and headshot plus body spam modes.">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #0b1020;
       color: #ffffff;
+      line-height: 1.5;
     }
 
     header {
@@ -25,16 +24,10 @@
       border-bottom: 2px solid #38bdf8;
     }
 
-    header h1 {
-      margin: 0 0 10px;
-      color: #38bdf8;
-      font-size: 30px;
-    }
-
-    header p {
-      margin: 0;
-      color: #cbd5e1;
-    }
+    h1, h2 { color: #38bdf8; }
+    header h1 { margin: 0 0 8px; font-size: 30px; }
+    header p { margin: 0; color: #cbd5e1; }
+    h2 { margin-top: 0; }
 
     main {
       max-width: 650px;
@@ -48,11 +41,6 @@
       border-radius: 16px;
       padding: 22px;
       margin-bottom: 20px;
-    }
-
-    h2 {
-      color: #38bdf8;
-      margin-top: 0;
     }
 
     label {
@@ -70,7 +58,7 @@
 
     input, select {
       background: #0b1020;
-      color: white;
+      color: #ffffff;
       border: 1px solid #475569;
     }
 
@@ -83,8 +71,11 @@
       margin-top: 20px;
     }
 
-    button:hover {
-      background: #7dd3fc;
+    button:hover { background: #7dd3fc; }
+
+    .note {
+      color: #cbd5e1;
+      font-size: 14px;
     }
 
     .result-row {
@@ -97,14 +88,8 @@
 
     .value {
       color: #38bdf8;
-      font-weight: bold;
       font-size: 20px;
-    }
-
-    .note {
-      color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.6;
+      font-weight: bold;
     }
 
     footer {
@@ -121,18 +106,9 @@
       gap: 12px 18px;
     }
 
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
-    }
+    footer a { color: #38bdf8; }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
   </style>
 </head>
 
@@ -151,15 +127,10 @@
         <input
           id="phone"
           type="text"
-          placeholder="Example: Infinix Smart 8"
-          list="phoneModels"
+          placeholder="Example: Samsung Galaxy A15"
+          maxlength="100"
           required
         >
-
-        <datalist id="phoneModels">
-          <option value="Infinix Smart 8"></option>
-          <option value="vivo Y21d"></option>
-        </datalist>
 
         <label for="mode">Sensitivity Type</label>
         <select id="mode">
@@ -167,11 +138,32 @@
           <option value="body">Headshot + Body Spam</option>
         </select>
 
-        <label for="scale">Sensitivity Scale</label>
+        <label for="scale">In-Game Sensitivity Scale</label>
         <select id="scale">
-          <option value="200">0 – 200</option>
-          <option value="100">0 – 100</option>
+          <option value="200">0–200</option>
+          <option value="100">0–100</option>
         </select>
+
+        <label for="refresh">Screen Refresh Rate</label>
+        <select id="refresh">
+          <option value="unknown">Not sure</option>
+          <option value="60">60 Hz</option>
+          <option value="90">90 Hz</option>
+          <option value="120">120 Hz or higher</option>
+        </select>
+
+        <label for="touch">How Fast Does Your Aim Move?</label>
+        <select id="touch">
+          <option value="unknown">Not sure</option>
+          <option value="slow">Too slow</option>
+          <option value="balanced">About right</option>
+          <option value="fast">Too fast</option>
+        </select>
+
+        <p class="note">
+          Think about how your aim moves with your current settings.
+          You can leave either option at “Not sure.”
+        </p>
 
         <button type="submit">Generate Sensitivity</button>
       </form>
@@ -180,47 +172,40 @@
     <section class="card" id="results" hidden>
       <h2>Your Sensitivity</h2>
       <p id="profileName"></p>
+      <p id="estimateNote" class="note"></p>
       <div id="resultValues"></div>
 
-      <button type="button" id="copyButton">
-        Copy Sensitivity
-      </button>
-
+      <button type="button" id="copyButton">Copy Sensitivity</button>
       <p id="copyStatus" class="note" aria-live="polite"></p>
 
       <p class="note">
-        These are suggested starting settings, not guaranteed
-        headshot settings. Test them in the training area and
-        adjust them to suit your phone and playing style.
+        These settings are estimates, not tested or guaranteed
+        presets. Try them in the training area before a match.
       </p>
     </section>
 
     <section class="card">
-      <h2>How It Works</h2>
-
+      <h2>Fine-Tune Your Aim</h2>
       <p class="note">
-        Enter your phone model, choose your sensitivity type,
-        and select your in-game sensitivity scale.
-        Generate your settings and copy them into Free Fire.
+        If your aim keeps moving past the head, lower General
+        or Red Dot a little. If it stops below the head, raise
+        the setting a little. Change one setting at a time.
       </p>
-
       <p class="note">
-        This website provides estimated settings.
-        It is not affiliated with Garena.
+        This is an independent fan project and is not affiliated
+        with Garena.
       </p>
     </section>
   </main>
 
   <footer>
     <p>Verified FF Sensitivity</p>
-
     <nav aria-label="Footer navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
     </nav>
-
     <p>© <span id="year"></span> Verified FF Sensitivity</p>
   </footer>
 
@@ -228,63 +213,91 @@
     const form = document.getElementById("sensitivityForm");
     const results = document.getElementById("results");
     const resultValues = document.getElementById("resultValues");
-    const profileName = document.getElementById("profileName");
-    const copyButton = document.getElementById("copyButton");
     const copyStatus = document.getElementById("copyStatus");
 
     const labels = [
-      "General",
-      "Red Dot",
-      "2x Scope",
-      "4x Scope",
-      "Sniper Scope",
-      "Free Look"
+      "General", "Red Dot", "2x Scope",
+      "4x Scope", "Sniper Scope", "Free Look"
     ];
 
-    // Estimated starting settings on the 0–200 scale.
-    const profiles = {
-      "infinix smart 8": {
-        headshot: [190, 185, 175, 165, 110, 150],
-        body: [175, 170, 160, 150, 100, 140]
-      },
-      "vivo y21d": {
-        headshot: [185, 180, 170, 160, 105, 145],
-        body: [170, 165, 155, 145, 95, 135]
-      }
-    };
-
-    const generalProfile = {
-      headshot: [190, 180, 170, 160, 110, 150],
-      body: [175, 165, 155, 145, 100, 140]
+    // Estimated starting values on the 0–200 scale.
+    // These are not tested device-specific presets.
+    const baseSettings = {
+      headshot: [190, 185, 175, 165, 110, 150],
+      body: [175, 170, 160, 150, 100, 140]
     };
 
     let copiedText = "";
 
+    function clamp(value, max) {
+      return Math.max(0, Math.min(max, Math.round(value)));
+    }
+
+    function normalizePhone(value) {
+      return value.trim().replace(/\s+/g, " ");
+    }
+
+    function generateValues(mode, scale, refresh, touch) {
+      const values = baseSettings[mode].slice();
+
+      // Small heuristic adjustments, not measured device data.
+      const refreshAdjustment = {
+        unknown: 0,
+        "60": 0,
+        "90": -2,
+        "120": -4
+      }[refresh] || 0;
+
+      const touchAdjustment = {
+        unknown: 0,
+        balanced: 0,
+        slow: 8,
+        fast: -8
+      }[touch] || 0;
+
+      return values.map(function(value, index) {
+        // Apply the full adjustment to General and Red Dot,
+        // a smaller adjustment to scopes, and none to Free Look.
+        const weight = index < 2 ? 1 : index < 5 ? 0.5 : 0;
+        const adjusted = value +
+          (refreshAdjustment + touchAdjustment) * weight;
+
+        return clamp(adjusted * scale / 200, scale);
+      });
+    }
+
     form.addEventListener("submit", function(event) {
       event.preventDefault();
 
-      const phone = document.getElementById("phone").value.trim();
+      const phone = normalizePhone(
+        document.getElementById("phone").value
+      );
       const mode = document.getElementById("mode").value;
       const scale = Number(document.getElementById("scale").value);
+      const refresh = document.getElementById("refresh").value;
+      const touch = document.getElementById("touch").value;
 
-      if (!phone) return;
-
-      const key = phone.toLowerCase();
-      const profile = Object.prototype.hasOwnProperty.call(profiles, key)
-        ? profiles[key]
-        : generalProfile;
+      if (!phone) {
+        document.getElementById("phone").focus();
+        return;
+      }
 
       const modeName = mode === "headshot"
         ? "Headshot Only"
         : "Headshot + Body Spam";
 
-      const values = profile[mode].map(function(value) {
-        return scale === 100 ? Math.round(value / 2) : value;
-      });
+      const values = generateValues(mode, scale, refresh, touch);
 
-      profileName.textContent = phone + " | " + modeName;
+      document.getElementById("profileName").textContent =
+        phone + " | " + modeName + " | 0–" + scale;
+
+      document.getElementById("estimateNote").textContent =
+        refresh === "unknown" && touch === "unknown"
+          ? "General estimate: no device specs were entered."
+          : "Estimate adjusted using the options you selected. " +
+            "The site does not look up your phone's specs.";
+
       resultValues.innerHTML = "";
-
       copiedText = "Phone: " + phone + "\n";
       copiedText += "Type: " + modeName + "\n";
       copiedText += "Scale: 0–" + scale + "\n\n";
@@ -312,24 +325,26 @@
       results.scrollIntoView({ behavior: "smooth" });
     });
 
-    copyButton.addEventListener("click", async function() {
-      try {
-        await navigator.clipboard.writeText(copiedText);
-        copyStatus.textContent = "Sensitivity copied!";
-      } catch (error) {
-        const box = document.createElement("textarea");
-        box.value = copiedText;
-        document.body.appendChild(box);
-        box.select();
-
-        const success = document.execCommand("copy");
-        box.remove();
-
-        copyStatus.textContent = success
-          ? "Sensitivity copied!"
-          : "Copy failed. Please copy the settings manually.";
-      }
-    });
+    document.getElementById("copyButton")
+      .addEventListener("click", async function() {
+        try {
+          await navigator.clipboard.writeText(copiedText);
+          copyStatus.textContent = "Sensitivity copied!";
+        } catch (error) {
+          const box = document.createElement("textarea");
+          box.value = copiedText;
+          box.style.width = "100%";
+          box.style.minHeight = "160px";
+          box.readOnly = true;
+          copyStatus.textContent = "";
+          copyStatus.appendChild(box);
+          box.focus();
+          box.select();
+          copyStatus.appendChild(
+            document.createTextNode(" Select and copy the settings.")
+          );
+        }
+      });
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
