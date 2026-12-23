@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verified FF Sensitivity</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f5f7ff;
+      background: radial-gradient(circle at top, #243c69, #090d18 60%);
+      min-height: 100vh;
+    }
+    main { max-width: 620px; margin: auto; padding: 30px 16px; }
+    header { text-align: center; margin-bottom: 26px; }
+    h1 { font-size: clamp(30px, 7vw, 48px); margin: 12px 0; }
+    .badge { color: #60e6ff; font-weight: bold; letter-spacing: 2px; }
+    p, small { color: #b9c7e3; line-height: 1.5; }
+    .card {
+      background: #141c30;
+      border: 1px solid #35486c;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    label { display: block; margin: 16px 0 8px; font-weight: bold; }
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font: inherit;
+    }
+    input, select {
+      background: #0b1222;
+      border: 1px solid #465a7e;
+      color: white;
+    }
+    button {
+      margin-top: 20px;
+      border: 0;
+      background: #60e6ff;
+      color: #071320;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #35405a;
+    }
+    .value { color: #60e6ff; font-weight: bold; }
+    footer { text-align: center; color: #a6b4ce; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">FF SENSITIVITY</div>
+      <h1>Verified FF Sensitivity</h1>
+      <p>Find a starting sensitivity preset for your phone.</p>
+    </header>
+
+    <form class="card" id="generator">
+      <label for="phone">Phone model</label>
+      <input id="phone" placeholder="e.g. Infinix Smart 8" required>
+
+      <label for="scale">Sensitivity scale</label>
+      <select id="scale">
+        <option value="200">0–200</option>
+        <option value="100">0–100</option>
+      </select>
+
+      <label for="style">Aim style</label>
+      <select id="style">
+        <option value="balanced">Balanced</option>
+        <option value="fast">Fast aim</option>
+        <option value="smooth">Smooth aim</option>
+      </select>
+
+      <button type="submit">Generate sensitivity</button>
+    </form>
+
+    <section class="card" id="result" hidden aria-live="polite">
+      <h2 id="model"></h2>
+      <small>Estimated preset · Not device-tested</small>
+      <div id="settings"></div>
+      <p>Test in the training area and adjust as needed.</p>
+      <button id="copy" type="button">Copy settings</button>
+      <p id="status" role="status"></p>
+    </section>
+
+    <footer>Independent fan tool · By That Boy Praise</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("generator");
+    const result = document.getElementById("result");
+    const settings = document.getElementById("settings");
+    let presetText = "";
+
+    const categories = [
+      "General", "Red Dot", "2× Scope",
+      "4× Scope", "Sniper Scope", "Free Look"
+    ];
+
+    const presets = {
+      balanced: [85, 80, 70, 60, 40, 75],
+      fast:     [95, 90, 80, 70, 45, 85],
+      smooth:   [70, 65, 55, 45, 30, 60]
+    };
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const phone = document.getElementById("phone").value.trim();
+      if (!phone) return;
+
+      const scale = Number(document.getElementById("scale").value);
+      const style = document.getElementById("style").value;
+      document.getElementById("model").textContent = phone;
+      settings.replaceChildren();
+      presetText = phone + " — estimated preset\n";
+
+      categories.forEach(function(category, index) {
+        const value = Math.round(presets[style][index] * scale / 100);
+        const row = document.createElement("div");
+        row.className = "row";
+        const name = document.createElement("span");
+        name.textContent = category;
+        const number = document.createElement("span");
+        number.className = "value";
+        number.textContent = value;
+        row.append(name, number);
+        settings.append(row);
+        presetText += category + ": " + value + "\n";
+      });
+
+      document.getElementById("status").textContent = "";
+      result.hidden = false;
+      result.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("copy").addEventListener("click", async function() {
+      const status = document.getElementById("status");
+      try {
+        await navigator.clipboard.writeText(presetText);
+        status.textContent = "Settings copied!";
+      } catch {
+        status.textContent = "Copy isn't available here. Select the settings above.";
+      }
+    });
+  </script>
+</body>
+</html>
