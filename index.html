@@ -2,191 +2,326 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verified FF Sensitivity</title>
+  <meta name="description" content="Generate Free Fire sensitivity settings for headshots or headshots with body spam.">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
       font-family: Arial, sans-serif;
-      color: #f5f7ff;
-      background: radial-gradient(circle at top, #243c69, #090d18 65%);
+      background: #0b1020;
+      color: #ffffff;
     }
-    main { max-width: 620px; margin: auto; padding: 30px 16px; }
-    header, footer { text-align: center; }
-    header { margin-bottom: 26px; }
-    h1 { font-size: clamp(30px, 7vw, 48px); margin: 12px 0; }
-    .badge, .value { color: #60e6ff; font-weight: bold; }
-    .badge { letter-spacing: 2px; }
-    p, small, footer { color: #b9c7e3; line-height: 1.5; }
+
+    header {
+      text-align: center;
+      padding: 28px 15px;
+      background: linear-gradient(135deg, #172554, #0f172a);
+      border-bottom: 2px solid #38bdf8;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      color: #38bdf8;
+      font-size: 30px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
     .card {
-      background: #141c30;
-      border: 1px solid #35486c;
-      border-radius: 18px;
+      background: #151e32;
+      border: 1px solid #334155;
+      border-radius: 16px;
       padding: 22px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    label { display: block; margin: 16px 0 8px; font-weight: bold; }
+
+    h2 {
+      color: #38bdf8;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+
     input, select, button {
       width: 100%;
-      padding: 14px;
-      border-radius: 10px;
-      font: inherit;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 16px;
     }
+
     input, select {
-      background: #0b1222;
-      border: 1px solid #465a7e;
+      background: #0b1020;
       color: white;
+      border: 1px solid #475569;
     }
+
     button {
-      margin-top: 20px;
-      border: 0;
-      background: #60e6ff;
-      color: #071320;
+      border: none;
+      background: #38bdf8;
+      color: #082032;
       font-weight: bold;
       cursor: pointer;
+      margin-top: 20px;
     }
-    .row {
+
+    button:hover {
+      background: #7dd3fc;
+    }
+
+    .result-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 12px 0;
-      border-bottom: 1px solid #35405a;
+      border-bottom: 1px solid #334155;
     }
-    footer { font-size: 13px; }
+
+    .value {
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .note {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 12px;
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
+
 <body>
+
+  <header>
+    <h1>Verified FF Sensitivity</h1>
+    <p>Free Fire Sensitivity Generator</p>
+  </header>
+
   <main>
-    <header>
-      <div class="badge">FF SENSITIVITY</div>
-      <h1>Verified FF Sensitivity</h1>
-      <p>Find a starting preset for your phone and play style.</p>
-    </header>
 
-    <form class="card" id="generator">
-      <label for="phone">Phone model</label>
-      <input id="phone" list="phones"
-        placeholder="Choose or type your phone" required>
-      <datalist id="phones">
-        <option value="Infinix Smart 8">
-        <option value="vivo Y21d">
-      </datalist>
+    <section class="card">
+      <h2>Generate Sensitivity</h2>
 
-      <label for="scale">Sensitivity scale</label>
-      <select id="scale">
-        <option value="200">0–200</option>
-        <option value="100">0–100</option>
-      </select>
+      <form id="sensitivityForm">
 
-      <label for="mode">Sensitivity mode</label>
-      <select id="mode">
-        <option value="headshot">Headshot only</option>
-        <option value="mixed">Headshot + body spam</option>
-      </select>
+        <label for="phone">Phone Model</label>
+        <input
+          id="phone"
+          type="text"
+          placeholder="Example: Infinix Smart 8"
+          list="phoneModels"
+          required
+        >
 
-      <button type="submit">Generate sensitivity</button>
-    </form>
+        <datalist id="phoneModels">
+          <option value="Infinix Smart 8">
+          <option value="vivo Y21d">
+        </datalist>
 
-    <section class="card" id="result" hidden aria-live="polite">
-      <h2 id="model"></h2>
-      <h3 id="modeName"></h3>
-      <small id="presetLabel"></small>
-      <div id="settings"></div>
-      <p>Test these settings in the training area. Adjust one setting
-        at a time until the aim feels comfortable.</p>
-      <button id="copy" type="button">Copy settings</button>
-      <p id="status" role="status"></p>
+        <label for="mode">Sensitivity Type</label>
+        <select id="mode">
+          <option value="headshot">Headshot Only</option>
+          <option value="body">Headshot + Body Spam</option>
+        </select>
+
+        <label for="scale">Sensitivity Scale</label>
+        <select id="scale">
+          <option value="200">0 – 200</option>
+          <option value="100">0 – 100</option>
+        </select>
+
+        <button type="submit">Generate Sensitivity</button>
+
+      </form>
     </section>
 
-    <footer>
-      Independent fan tool · By That Boy Praise<br>
-      Not affiliated with Garena.
-    </footer>
+    <section class="card" id="results" hidden>
+      <h2>Your Sensitivity</h2>
+
+      <p id="profileName"></p>
+
+      <div id="resultValues"></div>
+
+      <button type="button" id="copyButton">
+        Copy Sensitivity
+      </button>
+
+      <p id="copyStatus" class="note" aria-live="polite"></p>
+
+      <p class="note">
+        These are suggested starting settings, not guaranteed
+        headshot settings. Test them in the training area and
+        adjust them to suit your phone and playing style.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>How It Works</h2>
+
+      <p class="note">
+        Enter your phone model, choose your sensitivity type,
+        and select your in-game sensitivity scale.
+        Generate your settings and copy them into Free Fire.
+      </p>
+
+      <p class="note">
+        This website provides estimated settings.
+        It is not affiliated with Garena.
+      </p>
+    </section>
+
   </main>
 
+  <footer>
+    <p>Verified FF Sensitivity</p>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p>© <span id="year"></span> Verified FF Sensitivity</p>
+  </footer>
+
   <script>
-    const categories = [
-      "General", "Red Dot", "2× Scope",
-      "4× Scope", "Sniper Scope", "Free Look"
+    const form = document.getElementById("sensitivityForm");
+    const results = document.getElementById("results");
+    const resultValues = document.getElementById("resultValues");
+    const profileName = document.getElementById("profileName");
+    const copyButton = document.getElementById("copyButton");
+    const copyStatus = document.getElementById("copyStatus");
+
+    const labels = [
+      "General",
+      "Red Dot",
+      "2x Scope",
+      "4x Scope",
+      "Sniper Scope",
+      "Free Look"
     ];
 
-    // Untested starting estimates on the 0–100 scale.
-    // Replace these values as you test each phone.
+    // Estimated starting settings on the 0–200 scale.
     const profiles = {
       "infinix smart 8": {
-        headshot: [95, 90, 80, 70, 45, 85],
-        mixed:    [85, 80, 70, 60, 40, 75]
+        headshot: [190, 185, 175, 165, 110, 150],
+        body: [175, 170, 160, 150, 100, 140]
       },
       "vivo y21d": {
-        headshot: [92, 88, 78, 68, 43, 82],
-        mixed:    [82, 78, 68, 58, 38, 72]
+        headshot: [185, 180, 170, 160, 105, 145],
+        body: [170, 165, 155, 145, 95, 135]
       }
     };
 
-    const fallback = {
-      headshot: [95, 90, 80, 70, 45, 85],
-      mixed:    [85, 80, 70, 60, 40, 75]
+    const generalProfile = {
+      headshot: [190, 180, 170, 160, 110, 150],
+      body: [175, 165, 155, 145, 100, 140]
     };
 
-    const byId = id => document.getElementById(id);
-    const normalize = text => text.trim().toLowerCase().replace(/\s+/g, " ");
-    let presetText = "";
+    let copiedText = "";
 
-    byId("generator").addEventListener("submit", function(event) {
+    form.addEventListener("submit", function(event) {
       event.preventDefault();
-      const phone = byId("phone").value.trim();
+
+      const phone = document.getElementById("phone").value.trim();
+      const mode = document.getElementById("mode").value;
+      const scale = Number(document.getElementById("scale").value);
+
       if (!phone) return;
 
-      const scale = Number(byId("scale").value);
-      const mode = byId("mode").value;
-      const modeName = byId("mode").selectedOptions[0].text;
-      const key = normalize(phone);
-      const hasProfile = Object.prototype.hasOwnProperty.call(profiles, key);
-      const profile = hasProfile ? profiles[key] : fallback;
-      const label = hasProfile
-        ? "Phone-specific estimate · Not device-tested"
-        : "General estimate · No profile for this phone";
+      const profile = profiles[phone.toLowerCase()] || generalProfile;
+      const modeName = mode === "headshot"
+        ? "Headshot Only"
+        : "Headshot + Body Spam";
 
-      byId("model").textContent = phone;
-      byId("modeName").textContent = modeName;
-      byId("presetLabel").textContent = label;
-      byId("settings").replaceChildren();
-      byId("status").textContent = "";
-
-      presetText = phone + "\n" + modeName +
-        "\nScale: 0–" + scale + "\n" + label + "\n";
-
-      categories.forEach(function(category, index) {
-        const value = Math.round(profile[mode][index] * scale / 100);
-        const row = document.createElement("div");
-        row.className = "row";
-
-        const name = document.createElement("span");
-        name.textContent = category;
-
-        const number = document.createElement("span");
-        number.className = "value";
-        number.textContent = value;
-
-        row.append(name, number);
-        byId("settings").append(row);
-        presetText += category + ": " + value + "\n";
+      const values = profile[mode].map(function(value) {
+        return scale === 100 ? Math.round(value / 2) : value;
       });
 
-      byId("result").hidden = false;
-      byId("result").scrollIntoView({ behavior: "smooth" });
+      profileName.textContent = phone + " | " + modeName;
+      resultValues.innerHTML = "";
+
+      copiedText = "Phone: " + phone + "\n";
+      copiedText += "Type: " + modeName + "\n";
+      copiedText += "Scale: 0–" + scale + "\n\n";
+
+      labels.forEach(function(label, index) {
+        const row = document.createElement("div");
+        row.className = "result-row";
+
+        const name = document.createElement("span");
+        name.textContent = label;
+
+        const value = document.createElement("span");
+        value.className = "value";
+        value.textContent = values[index];
+
+        row.appendChild(name);
+        row.appendChild(value);
+        resultValues.appendChild(row);
+
+        copiedText += label + ": " + values[index] + "\n";
+      });
+
+      copyStatus.textContent = "";
+      results.hidden = false;
+      results.scrollIntoView({ behavior: "smooth" });
     });
 
-    byId("copy").addEventListener("click", async function() {
+    copyButton.addEventListener("click", async function() {
       try {
-        await navigator.clipboard.writeText(presetText);
-        byId("status").textContent = "Settings copied!";
-      } catch {
-        byId("status").textContent =
-          "Copy unavailable. Select the settings above to copy them.";
+        await navigator.clipboard.writeText(copiedText);
+        copyStatus.textContent = "Sensitivity copied!";
+      } catch (error) {
+        const box = document.createElement("textarea");
+        box.value = copiedText;
+        document.body.appendChild(box);
+        box.select();
+
+        const success = document.execCommand("copy");
+        box.remove();
+
+        copyStatus.textContent = success
+          ? "Sensitivity copied!"
+          : "Copy failed. Please copy the settings manually.";
       }
     });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
