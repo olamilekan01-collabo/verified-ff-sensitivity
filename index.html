@@ -8,16 +8,17 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: Arial, sans-serif;
       color: #f5f7ff;
-      background: radial-gradient(circle at top, #243c69, #090d18 60%);
-      min-height: 100vh;
+      background: radial-gradient(circle at top, #243c69, #090d18 65%);
     }
     main { max-width: 620px; margin: auto; padding: 30px 16px; }
     header { text-align: center; margin-bottom: 26px; }
     h1 { font-size: clamp(30px, 7vw, 48px); margin: 12px 0; }
-    .badge { color: #60e6ff; font-weight: bold; letter-spacing: 2px; }
-    p, small { color: #b9c7e3; line-height: 1.5; }
+    .badge, .value { color: #60e6ff; font-weight: bold; }
+    .badge { letter-spacing: 2px; }
+    p, small, footer { color: #b9c7e3; line-height: 1.5; }
     .card {
       background: #141c30;
       border: 1px solid #35486c;
@@ -51,8 +52,7 @@
       padding: 12px 0;
       border-bottom: 1px solid #35405a;
     }
-    .value { color: #60e6ff; font-weight: bold; }
-    footer { text-align: center; color: #a6b4ce; font-size: 13px; }
+    footer { text-align: center; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -60,7 +60,7 @@
     <header>
       <div class="badge">FF SENSITIVITY</div>
       <h1>Verified FF Sensitivity</h1>
-      <p>Find a starting sensitivity preset for your phone.</p>
+      <p>Choose your phone and aim style to get a starting preset.</p>
     </header>
 
     <form class="card" id="generator">
@@ -73,11 +73,10 @@
         <option value="100">0–100</option>
       </select>
 
-      <label for="style">Aim style</label>
-      <select id="style">
-        <option value="balanced">Balanced</option>
-        <option value="fast">Fast aim</option>
-        <option value="smooth">Smooth aim</option>
+      <label for="mode">Sensitivity mode</label>
+      <select id="mode">
+        <option value="headshot">Headshot only</option>
+        <option value="mixed">Headshot + body spam</option>
       </select>
 
       <button type="submit">Generate sensitivity</button>
@@ -85,53 +84,66 @@
 
     <section class="card" id="result" hidden aria-live="polite">
       <h2 id="model"></h2>
+      <h3 id="modeName"></h3>
       <small>Estimated preset · Not device-tested</small>
       <div id="settings"></div>
-      <p>Test in the training area and adjust as needed.</p>
+      <p>Test this preset in the training area and adjust as needed.</p>
       <button id="copy" type="button">Copy settings</button>
       <p id="status" role="status"></p>
     </section>
 
-    <footer>Independent fan tool · By That Boy Praise</footer>
+    <footer>
+      Independent fan tool · By That Boy Praise<br>
+      Not affiliated with Garena.
+    </footer>
   </main>
 
   <script>
-    const form = document.getElementById("generator");
-    const result = document.getElementById("result");
-    const settings = document.getElementById("settings");
-    let presetText = "";
-
     const categories = [
       "General", "Red Dot", "2× Scope",
       "4× Scope", "Sniper Scope", "Free Look"
     ];
 
+    // Starting values on the 0–100 scale.
     const presets = {
-      balanced: [85, 80, 70, 60, 40, 75],
-      fast:     [95, 90, 80, 70, 45, 85],
-      smooth:   [70, 65, 55, 45, 30, 60]
+      headshot: [95, 90, 80, 70, 45, 85],
+      mixed:    [85, 80, 70, 60, 40, 75]
     };
+
+    const form = document.getElementById("generator");
+    const result = document.getElementById("result");
+    const settings = document.getElementById("settings");
+    let presetText = "";
 
     form.addEventListener("submit", function(event) {
       event.preventDefault();
+
       const phone = document.getElementById("phone").value.trim();
       if (!phone) return;
 
       const scale = Number(document.getElementById("scale").value);
-      const style = document.getElementById("style").value;
+      const modeSelect = document.getElementById("mode");
+      const mode = modeSelect.value;
+      const modeName = modeSelect.options[modeSelect.selectedIndex].text;
+
       document.getElementById("model").textContent = phone;
+      document.getElementById("modeName").textContent = modeName;
       settings.replaceChildren();
-      presetText = phone + " — estimated preset\n";
+      presetText = phone + "\n" + modeName +
+        "\nScale: 0–" + scale + "\nEstimated preset\n";
 
       categories.forEach(function(category, index) {
-        const value = Math.round(presets[style][index] * scale / 100);
+        const value = Math.round(presets[mode][index] * scale / 100);
         const row = document.createElement("div");
         row.className = "row";
+
         const name = document.createElement("span");
         name.textContent = category;
+
         const number = document.createElement("span");
         number.className = "value";
         number.textContent = value;
+
         row.append(name, number);
         settings.append(row);
         presetText += category + ": " + value + "\n";
@@ -148,7 +160,7 @@
         await navigator.clipboard.writeText(presetText);
         status.textContent = "Settings copied!";
       } catch {
-        status.textContent = "Copy isn't available here. Select the settings above.";
+        status.textContent = "Copy unavailable. Select the settings above to copy them.";
       }
     });
   </script>
