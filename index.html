@@ -1,284 +1,813 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verified FF Sensitivity</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #081322;
-      color: #eef6ff;
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
-    }
-    header, main, footer {
-      max-width: 760px;
-      margin: auto;
-      padding: 20px;
-    }
-    header { text-align: center; }
-    h1 { color: #42d9ff; margin-bottom: 4px; }
-    h2 { margin-top: 0; }
-    .card {
-      background: #12243a;
-      border: 1px solid #25425d;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    label {
-      display: block;
-      margin: 14px 0 6px;
-      font-weight: bold;
-    }
-    input, select, button {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    input, select {
-      background: #081827;
-      color: white;
-      border: 1px solid #42617c;
-    }
-    button {
-      margin-top: 12px;
-      background: #42d9ff;
-      color: #062033;
-      border: 0;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #203c57;
-      color: white;
-    }
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid #ffda69;
-      outline-offset: 2px;
-    }
-    .muted { color: #b6c9dd; font-size: 14px; }
-    .setting {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid #29435b;
-    }
-    .value { color: #42d9ff; font-weight: bold; }
-    .track {
-      height: 6px;
-      background: #081827;
-      border-radius: 8px;
-      margin: 4px 0 10px;
-      overflow: hidden;
-    }
-    .fill { height: 100%; background: #42d9ff; }
-    .hidden { display: none; }
-    footer { text-align: center; }
-    footer a { color: #42d9ff; margin: 0 8px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified FF Sensitivity</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #081322;
+  color: #eef6ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+header, main, footer {
+  max-width: 760px;
+  margin: auto;
+  padding: 20px;
+}
+
+header, footer { text-align: center; }
+
+h1 { color: #42d9ff; }
+
+.card {
+  background: #12243a;
+  border: 1px solid #25425d;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input, select {
+  background: #081827;
+  color: white;
+  border: 1px solid #42617c;
+}
+
+button {
+  margin-top: 12px;
+  background: #42d9ff;
+  color: #062033;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #203c57;
+  color: white;
+}
+
+.muted {
+  color: #b6c9dd;
+  font-size: 14px;
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #29435b;
+}
+
+.value {
+  color: #42d9ff;
+  font-weight: bold;
+}
+
+.track {
+  height: 6px;
+  background: #081827;
+  border-radius: 8px;
+  margin: 4px 0 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #42d9ff;
+}
+
+[hidden] { display: none !important; }
+
+footer a {
+  color: #42d9ff;
+  margin: 0 8px;
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h1>Verified FF Sensitivity</h1>
-  <p>Headshot and body-spam sensitivity generator</p>
+  <h1>VERIFIED FF SENSITIVITY</h1>
+  <p>Find a starting sensitivity for your phone.</p>
 </header>
 
 <main>
-  <section class="card">
-    <h2>1. Choose your settings</h2>
 
-    <label for="phone">Phone model</label>
-    <input id="phone" placeholder="Enter your phone model">
+<section class="card">
+<h2>1. Select your phone</h2>
 
-    <label for="mode">Sensitivity mode</label>
-    <select id="mode">
-      <option value="head">Headshot Only</option>
-      <option value="spam">Headshot + Body Spam</option>
-    </select>
+<label for="search">Search phone model</label>
+<input id="search" placeholder="Example: Galaxy A15">
 
-    <label for="scale">Maximum sensitivity in your game</label>
-    <select id="scale">
-      <option value="200">200</option>
-      <option value="100">100</option>
-    </select>
+<label for="phone">Select phone</label>
+<select id="phone">
+<option value="">Choose your phone</option>
+</select>
 
-    <label for="fps">Frame rate</label>
-    <select id="fps">
-      <option value="low">Low / unstable</option>
-      <option value="mid" selected>Medium / stable</option>
-      <option value="high">High / stable</option>
-    </select>
+<label for="mode">Sensitivity mode</label>
+<select id="mode">
+<option value="head">Headshot Only</option>
+<option value="spam">Headshot + Body Spam</option>
+</select>
 
-    <label for="speed">Preferred aim speed</label>
-    <select id="speed">
-      <option value="slow">Slow</option>
-      <option value="normal" selected>Normal</option>
-      <option value="fast">Fast</option>
-    </select>
+<label for="scale">Maximum sensitivity</label>
+<select id="scale">
+<option value="200">200</option>
+<option value="100">100</option>
+</select>
 
-    <button id="generate">Generate sensitivity</button>
-    <p class="muted">
-      These are starting estimates, not verified device-specific settings.
-      Your phone model is included in the result for reference.
-    </p>
-  </section>
+<label for="fps">Frame rate</label>
+<select id="fps">
+<option value="low">Low / unstable</option>
+<option value="mid" selected>Medium / stable</option>
+<option value="high">High / stable</option>
+</select>
 
-  <section class="card hidden" id="results">
-    <h2>2. Your sensitivity</h2>
-    <p id="profile"></p>
-    <div id="values"></div>
-    <button id="copy">Copy sensitivity</button>
-    <p class="muted" id="copyStatus" aria-live="polite"></p>
-  </section>
+<label for="speed">Preferred aim speed</label>
+<select id="speed">
+<option value="slow">Slow</option>
+<option value="normal" selected>Normal</option>
+<option value="fast">Fast</option>
+</select>
 
-  <section class="card hidden" id="calibration">
-    <h2>3. Test and adjust</h2>
-    <p>
-      Enter the training area. Apply the settings above, then
-      drag your aim from the chest toward the head.
-    </p>
-    <p>What happened most often?</p>
+<button id="generate">GENERATE SENSITIVITY</button>
+<p id="status" class="muted" aria-live="polite"></p>
 
-    <button class="secondary" data-test="below">
-      Aim stops below the head
-    </button>
-    <button class="secondary" data-test="above">
-      Aim goes past the head
-    </button>
-    <button class="secondary" data-test="shake">
-      Aim feels shaky
-    </button>
-    <button class="secondary" data-test="good">
-      Aim reaches the head comfortably
-    </button>
+<p class="muted">
+Phone presets are estimates, not laboratory-tested or guaranteed
+settings. Actual results depend on game version, device performance,
+touch response and individual controls.
+</p>
+</section>
 
-    <p id="feedback" aria-live="polite"></p>
-    <button id="reset" class="secondary">Reset to starting settings</button>
-  </section>
+<section class="card" id="results" hidden>
+<h2>2. YOUR SENSITIVITY</h2>
+<p id="profile"></p>
+<div id="values"></div>
+<button id="copy">COPY SENSITIVITY</button>
+<p id="copyStatus" class="muted" aria-live="polite"></p>
+</section>
+
+<section class="card" id="calibration" hidden>
+<h2>3. AIM CALIBRATION</h2>
+<p>Test your settings in the training area.</p>
+
+<button class="secondary" data-test="below">
+Aim stops below the head
+</button>
+
+<button class="secondary" data-test="above">
+Aim goes past the head
+</button>
+
+<button class="secondary" data-test="shake">
+Aim feels shaky
+</button>
+
+<button class="secondary" data-test="good">
+Aim feels comfortable
+</button>
+
+<p id="feedback" aria-live="polite"></p>
+
+<button class="secondary" id="reset">
+RESET STARTING SETTINGS
+</button>
+</section>
+
 </main>
 
 <footer>
-  <a href="about.html">About</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms</a>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
 </footer>
 
 <script>
-  const $ = id => document.getElementById(id);
 
-  const names = [
-    "General", "Red Dot", "2x Scope",
-    "4x Scope", "Sniper Scope", "Free Look"
-  ];
+// COMPLETE PHONE DATABASE
+// Models are organized by manufacturer.
+// Availability and regional naming can vary.
 
-  const presets = {
-    head: [95, 92, 85, 75, 48, 80],
-    spam: [88, 85, 78, 68, 45, 75]
-  };
+const database = {
 
-  let current = [];
-  let starting = [];
-  let max = 200;
-  let profile = "";
+Samsung: `
+Galaxy A01
+Galaxy A02
+Galaxy A02s
+Galaxy A03
+Galaxy A03 Core
+Galaxy A03s
+Galaxy A04
+Galaxy A04e
+Galaxy A04s
+Galaxy A05
+Galaxy A05s
+Galaxy A06
+Galaxy A07
+Galaxy A10
+Galaxy A10s
+Galaxy A11
+Galaxy A12
+Galaxy A13
+Galaxy A14
+Galaxy A15
+Galaxy A16
+Galaxy A17
+Galaxy A20
+Galaxy A20s
+Galaxy A21
+Galaxy A21s
+Galaxy A22
+Galaxy A23
+Galaxy A24
+Galaxy A25
+Galaxy A26
+Galaxy A30
+Galaxy A30s
+Galaxy A31
+Galaxy A32
+Galaxy A33
+Galaxy A34
+Galaxy A35
+Galaxy A36
+Galaxy A50
+Galaxy A51
+Galaxy A52
+Galaxy A53
+Galaxy A54
+Galaxy A55
+Galaxy A56
+Galaxy A70
+Galaxy A71
+Galaxy A72
+Galaxy A73
 
-  function clamp(value) {
-    return Math.max(0, Math.min(max, Math.round(value)));
+Galaxy M01
+Galaxy M02
+Galaxy M02s
+Galaxy M04
+Galaxy M10
+Galaxy M11
+Galaxy M12
+Galaxy M13
+Galaxy M14
+Galaxy M15
+Galaxy M20
+Galaxy M21
+Galaxy M22
+Galaxy M23
+Galaxy M30
+Galaxy M30s
+Galaxy M31
+Galaxy M32
+Galaxy M33
+Galaxy M34
+Galaxy M35
+Galaxy M51
+Galaxy M52
+Galaxy M53
+Galaxy M54
+Galaxy M55
+
+Galaxy S8
+Galaxy S8+
+Galaxy S9
+Galaxy S9+
+Galaxy S10
+Galaxy S10+
+Galaxy S10e
+Galaxy S20
+Galaxy S20+
+Galaxy S20 Ultra
+Galaxy S21
+Galaxy S21+
+Galaxy S21 Ultra
+Galaxy S22
+Galaxy S22+
+Galaxy S22 Ultra
+Galaxy S23
+Galaxy S23+
+Galaxy S23 Ultra
+Galaxy S24
+Galaxy S24+
+Galaxy S24 Ultra
+Galaxy S25
+Galaxy S25+
+Galaxy S25 Ultra
+Galaxy S26
+
+Galaxy Z Flip
+Galaxy Z Flip 3
+Galaxy Z Flip 4
+Galaxy Z Flip 5
+Galaxy Z Flip 6
+Galaxy Z Fold
+Galaxy Z Fold 2
+Galaxy Z Fold 3
+Galaxy Z Fold 4
+Galaxy Z Fold 5
+Galaxy Z Fold 6
+`,
+
+iPhone: `
+iPhone 6
+iPhone 6 Plus
+iPhone 6s
+iPhone 6s Plus
+iPhone SE (1st generation)
+iPhone 7
+iPhone 7 Plus
+iPhone 8
+iPhone 8 Plus
+iPhone X
+iPhone XR
+iPhone XS
+iPhone XS Max
+iPhone 11
+iPhone 11 Pro
+iPhone 11 Pro Max
+iPhone 12 mini
+iPhone 12
+iPhone 12 Pro
+iPhone 12 Pro Max
+iPhone 13 mini
+iPhone 13
+iPhone 13 Pro
+iPhone 13 Pro Max
+iPhone 14
+iPhone 14 Plus
+iPhone 14 Pro
+iPhone 14 Pro Max
+iPhone 15
+iPhone 15 Plus
+iPhone 15 Pro
+iPhone 15 Pro Max
+iPhone 16
+iPhone 16 Plus
+iPhone 16 Pro
+iPhone 16 Pro Max
+iPhone 16e
+iPhone 17
+iPhone 17 Pro
+iPhone 17 Pro Max
+iPhone 17 Air
+`,
+
+Infinix: `
+Smart 5
+Smart 6
+Smart 6 HD
+Smart 7
+Smart 7 HD
+Smart 8
+Smart 8 HD
+Smart 9
+Smart 10
+Hot 8
+Hot 9
+Hot 10
+Hot 10 Lite
+Hot 10 Play
+Hot 11
+Hot 11S
+Hot 12
+Hot 12 Play
+Hot 20
+Hot 20i
+Hot 20S
+Hot 30
+Hot 30i
+Hot 30 Play
+Hot 40
+Hot 40i
+Hot 40 Pro
+Hot 50
+Hot 50i
+Hot 50 Pro
+Hot 50 Pro+
+Hot 60
+Hot 60i
+Hot 60 Pro
+Hot 60 Pro+
+Note 7
+Note 7 Lite
+Note 8
+Note 10
+Note 10 Pro
+Note 11
+Note 11 Pro
+Note 12
+Note 12 Pro
+Note 30
+Note 30 Pro
+Note 40
+Note 40 Pro
+Note 40 Pro+
+Note 50
+Note 50 Pro
+GT 10 Pro
+GT 20 Pro
+GT 30 Pro
+`,
+
+Tecno: `
+Pop 2
+Pop 3
+Pop 4
+Pop 5
+Pop 5 LTE
+Pop 6
+Pop 7
+Pop 7 Pro
+Pop 8
+Pop 9
+Pop 10
+Spark 4
+Spark 5
+Spark 6
+Spark 7
+Spark 8
+Spark 9
+Spark 10
+Spark 10C
+Spark 10 Pro
+Spark 20
+Spark 20C
+Spark 20 Pro
+Spark 20 Pro+
+Spark 30
+Spark 30C
+Spark 30 Pro
+Spark 40
+Spark 40C
+Spark 40 Pro
+Camon 12
+Camon 12 Pro
+Camon 15
+Camon 16
+Camon 17
+Camon 18
+Camon 19
+Camon 20
+Camon 20 Pro
+Camon 20 Premier
+Camon 30
+Camon 30 Pro
+Camon 30 Premier
+Camon 40
+Camon 40 Pro
+Camon 40 Premier
+Pova
+Pova 2
+Pova 3
+Pova 4
+Pova 4 Pro
+Pova 5
+Pova 5 Pro
+Pova 6
+Pova 6 Pro
+Pova 7
+Pova 7 Pro
+`
+
+};
+
+// Build searchable phone list.
+
+const phoneSelect = document.getElementById("phone");
+const searchInput = document.getElementById("search");
+
+let allPhones = [];
+
+Object.entries(database).forEach(([brand, models]) => {
+  models.trim().split("\n").forEach(model => {
+    allPhones.push({
+      brand,
+      model: model.trim()
+    });
+  });
+});
+
+function populatePhones(filter = "") {
+
+  phoneSelect.innerHTML =
+    '<option value="">Choose your phone</option>';
+
+  const query = filter.toLowerCase();
+
+  const filtered = allPhones.filter(phone =>
+    `${phone.brand} ${phone.model}`.toLowerCase().includes(query)
+  );
+
+  const groups = {};
+
+  filtered.forEach(phone => {
+    if (!groups[phone.brand]) {
+      groups[phone.brand] = [];
+    }
+
+    groups[phone.brand].push(phone);
+  });
+
+  Object.entries(groups).forEach(([brand, phones]) => {
+
+    const group = document.createElement("optgroup");
+    group.label = brand;
+
+    phones.forEach(phone => {
+
+      const option = document.createElement("option");
+
+      option.value = JSON.stringify([
+        phone.brand,
+        phone.model
+      ]);
+
+      option.textContent =
+        `${phone.brand} ${phone.model}`;
+
+      group.appendChild(option);
+
+    });
+
+    phoneSelect.appendChild(group);
+
+  });
+
+}
+
+populatePhones();
+
+searchInput.addEventListener("input", () => {
+  populatePhones(searchInput.value);
+});
+
+// Sensitivity engine.
+
+const names = [
+  "General",
+  "Red Dot",
+  "2x Scope",
+  "4x Scope",
+  "Sniper Scope",
+  "Free Look"
+];
+
+const presets = {
+  head: [95, 92, 85, 75, 48, 80],
+  spam: [88, 85, 78, 68, 45, 75]
+};
+
+let current = [];
+let starting = [];
+let max = 200;
+let profile = "";
+
+function clamp(value) {
+  return Math.max(0, Math.min(max, Math.round(value)));
+}
+
+// Broad model-family estimate.
+// This is not a tested model-specific sensitivity database.
+
+function estimateAdjustment(brand, model) {
+
+  let family = 0;
+
+  if (brand === "iPhone") {
+    family = 1;
   }
 
-  function render() {
-    $("profile").textContent = profile;
-    $("values").innerHTML = current.map((value, i) => `
+  if (brand === "Samsung") {
+    family = model.startsWith("Galaxy S") ||
+             model.startsWith("Galaxy Z") ? -2 : 2;
+  }
+
+  if (brand === "Infinix") {
+    family = model.startsWith("GT") ||
+             model.startsWith("Note") ? -1 : 2;
+  }
+
+  if (brand === "Tecno") {
+    family = model.startsWith("Camon") ||
+             model.startsWith("Pova") ? -1 : 2;
+  }
+
+  return family;
+}
+
+function render() {
+
+  document.getElementById("profile").textContent =
+    profile;
+
+  document.getElementById("values").innerHTML =
+    current.map((value, i) => `
       <div class="setting">
         <span>${names[i]}</span>
         <span class="value">${value}</span>
       </div>
+
       <div class="track">
-        <div class="fill" style="width:${value / max * 100}%"></div>
+        <div class="fill"
+          style="width:${value / max * 100}%">
+        </div>
       </div>
     `).join("");
-    $("copyStatus").textContent = "";
+
+  document.getElementById("copyStatus").textContent = "";
+
+}
+
+document.getElementById("generate")
+.addEventListener("click", () => {
+
+  if (!phoneSelect.value) {
+    document.getElementById("status").textContent =
+      "Please select a phone model.";
+    return;
   }
 
-  $("generate").addEventListener("click", () => {
-    max = Number($("scale").value);
-    const mode = $("mode").value;
-    const speed = { slow: -5, normal: 0, fast: 4 }[$("speed").value];
-    const fps = { low: -4, mid: 0, high: 2 }[$("fps").value];
+  const [brand, model] =
+    JSON.parse(phoneSelect.value);
 
-    current = presets[mode].map((value, i) => {
-      const adjustment = i < 4 ? speed + fps : 0;
-      return clamp((value + adjustment) * max / 100);
-    });
+  max = Number(
+    document.getElementById("scale").value
+  );
 
-    starting = [...current];
+  const mode =
+    document.getElementById("mode").value;
 
-    const phone = $("phone").value.trim() || "Phone not specified";
-    const modeName = mode === "head"
+  const speed = {
+    slow: -5,
+    normal: 0,
+    fast: 4
+  }[document.getElementById("speed").value];
+
+  const fps = {
+    low: -4,
+    mid: 0,
+    high: 2
+  }[document.getElementById("fps").value];
+
+  const adjustment =
+    estimateAdjustment(brand, model);
+
+  current = presets[mode].map((value, i) => {
+
+    const movement = i < 4 ? speed + fps : 0;
+
+    return clamp(
+      (value + adjustment + movement) * max / 100
+    );
+
+  });
+
+  starting = [...current];
+
+  const modeName =
+    mode === "head"
       ? "Headshot Only"
       : "Headshot + Body Spam";
 
-    profile = `${phone} | ${modeName} | 0–${max}`;
+  profile =
+    `${brand} ${model} | ${modeName} | 0–${max}`;
 
-    $("results").classList.remove("hidden");
-    $("calibration").classList.remove("hidden");
-    $("feedback").textContent = "";
-    render();
-    $("results").scrollIntoView({ behavior: "smooth" });
-  });
+  document.getElementById("status").textContent = "";
 
-  document.querySelectorAll("[data-test]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (!current.length) return;
+  document.getElementById("results").hidden = false;
+  document.getElementById("calibration").hidden = false;
 
-      const step = Math.max(1, Math.round(max * 0.02));
-      const test = button.dataset.test;
-      let message = "";
+  document.getElementById("feedback").textContent = "";
 
-      if (test === "below") {
-        current[0] = clamp(current[0] + step);
-        current[1] = clamp(current[1] + step);
-        message = "General and Red Dot increased. Apply the new values and test again.";
-      } else if (test === "above") {
-        current[0] = clamp(current[0] - step);
-        current[1] = clamp(current[1] - step);
-        message = "General and Red Dot reduced. Apply the new values and test again.";
-      } else if (test === "shake") {
-        current[0] = clamp(current[0] - step);
-        current[1] = clamp(current[1] - step);
-        message = "General and Red Dot reduced slightly. Test again with the same drag.";
-      } else {
-        message = "Keep these settings. Try a few more shots to check consistency.";
-      }
+  render();
 
-      render();
-      $("feedback").textContent = message;
-    });
-  });
+  document.getElementById("results")
+    .scrollIntoView({ behavior: "smooth" });
 
-  $("reset").addEventListener("click", () => {
-    current = [...starting];
-    render();
-    $("feedback").textContent = "Starting settings restored.";
-  });
+});
 
-  $("copy").addEventListener("click", async () => {
-    const content = profile + "\n" +
-      current.map((value, i) => `${names[i]}: ${value}`).join("\n");
+// Calibration.
 
-    try {
-      await navigator.clipboard.writeText(content);
-      $("copyStatus").textContent = "Sensitivity copied!";
-    } catch {
-      $("copyStatus").textContent =
-        "Copy is unavailable in this browser. You can select the settings above.";
+document.querySelectorAll("[data-test]")
+.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    if (!current.length) return;
+
+    const step = Math.max(
+      1,
+      Math.round(max * 0.02)
+    );
+
+    const test = button.dataset.test;
+
+    let message = "";
+
+    if (test === "below") {
+
+      current[0] = clamp(current[0] + step);
+      current[1] = clamp(current[1] + step);
+
+      message =
+        "General and Red Dot increased. Test again.";
+
+    } else if (
+      test === "above" ||
+      test === "shake"
+    ) {
+
+      current[0] = clamp(current[0] - step);
+      current[1] = clamp(current[1] - step);
+
+      message =
+        "General and Red Dot reduced. Test again.";
+
+    } else {
+
+      message =
+        "Keep these settings and check consistency.";
+
     }
+
+    render();
+
+    document.getElementById("feedback")
+      .textContent = message;
+
   });
+
+});
+
+// Reset.
+
+document.getElementById("reset")
+.addEventListener("click", () => {
+
+  current = [...starting];
+
+  render();
+
+  document.getElementById("feedback")
+    .textContent = "Starting settings restored.";
+
+});
+
+// Copy.
+
+document.getElementById("copy")
+.addEventListener("click", async () => {
+
+  const content =
+    profile + "\n" +
+    current.map((value, i) =>
+      `${names[i]}: ${value}`
+    ).join("\n");
+
+  try {
+
+    await navigator.clipboard.writeText(content);
+
+    document.getElementById("copyStatus")
+      .textContent = "Sensitivity copied!";
+
+  } catch {
+
+    document.getElementById("copyStatus")
+      .textContent =
+      "Copy unavailable. Select the settings manually.";
+
+  }
+
+});
+
 </script>
 
 </body>
 </html>
+```
