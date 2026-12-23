@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olamilekan01-collabo.github.io/verified-ff-sensitivity/sitemap.xml
